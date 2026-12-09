@@ -1,0 +1,6 @@
+{
+  "name": "霓虹小丑牌 — 扑克构筑 Roguelike",
+  "description": "霓虹复古街机风格的扑克牌型构筑 Roguelike 游戏，包含五步计分管线、小丑牌协同、卡牌增强与华丽物理动效。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

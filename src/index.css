@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'Noto Sans SC', system-ui, sans-serif;
+    --font-body: 'Noto Sans SC', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #061a13;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deep emerald arcade felt table */
+.arcade-felt {
+  background:
+    radial-gradient(ellipse 85% 75% at 58% 48%, rgba(16, 86, 60, 0.72) 0%, rgba(10, 46, 33, 0.92) 55%, #04130e 100%);
+  position: relative;
+}
+
+.arcade-felt::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.45;
+  z-index: 0;
+}
+
+/* CRT scanlines + vignette placed BEHIND cards/HUD (z-index: 1) so card text stays razor-sharp */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.22) 50%
+    ),
+    radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.48) 100%);
+  background-size: 100% 4px, 100% 100%;
+}
+
+.card-crisp {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* Card Editions Shaders (z-index: 1, strictly below card text z-10) */
+@keyframes foil-sweep {
+  0% {
+    transform: translateX(-140%) rotate(22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(180%) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+.edition-foil {
+  position: relative;
+  overflow: hidden;
+}
+
+.edition-foil::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.1) 40%,
+    rgba(125, 211, 252, 0.42) 50%,
+    rgba(255, 255, 255, 0.1) 60%,
+    transparent 80%
+  );
+  animation: foil-sweep 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes holo-shift {
+  0% {
+    transform: translate3d(-12%, -12%, 0);
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    transform: translate3d(12%, 12%, 0);
+    filter: hue-rotate(120deg);
+  }
+  100% {
+    transform: translate3d(-12%, -12%, 0);
+    filter: hue-rotate(360deg);
+  }
+}
+
+.edition-holographic {
+  position: relative;
+  overflow: hidden;
+}
+
+.edition-holographic::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -38deg,
+    rgba(255, 51, 85, 0.16) 0px,
+    rgba(255, 184, 0, 0.16) 8px,
+    rgba(0, 229, 255, 0.18) 16px,
+    rgba(168, 85, 247, 0.18) 24px,
+    rgba(255, 51, 85, 0.16) 32px
+  );
+  opacity: 0.48;
+  animation: holo-shift 5.5s linear infinite;
+}
+
+@keyframes poly-aura {
+  0% {
+    filter: hue-rotate(0deg) saturate(1.2);
+  }
+  100% {
+    filter: hue-rotate(360deg) saturate(1.2);
+  }
+}
+
+.edition-polychrome {
+  position: relative;
+  overflow: hidden;
+}
+
+.edition-polychrome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: conic-gradient(
+    from 45deg at 50% 50%,
+    rgba(255, 0, 128, 0.18),
+    rgba(0, 212, 255, 0.18),
+    rgba(255, 230, 0, 0.18),
+    rgba(128, 0, 255, 0.18),
+    rgba(255, 0, 128, 0.18)
+  );
+  opacity: 0.45;
+  animation: poly-aura 4s linear infinite;
+}
+
+.edition-negative {
+  background: linear-gradient(155deg, #070913 0%, #111827 55%, #18102b 100%) !important;
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.45), inset 0 0 14px rgba(168, 85, 247, 0.35);
+}
+
+/* Screen shake animations */
+@keyframes screen-shake-sm {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-3px, 2px, 0); }
+  40% { transform: translate3d(3px, -2px, 0); }
+  60% { transform: translate3d(-2px, -1px, 0); }
+  80% { transform: translate3d(2px, 1px, 0); }
+}
+
+@keyframes screen-shake-lg {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  15% { transform: translate3d(-7px, 4px, 0) rotate(-0.6deg); }
+  30% { transform: translate3d(7px, -4px, 0) rotate(0.6deg); }
+  45% { transform: translate3d(-5px, -3px, 0) rotate(-0.4deg); }
+  60% { transform: translate3d(5px, 3px, 0) rotate(0.4deg); }
+  75% { transform: translate3d(-3px, 2px, 0) rotate(-0.2deg); }
+}
+
+.animate-shake-sm {
+  animation: screen-shake-sm 220ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-shake-lg {
+  animation: screen-shake-lg 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Custom scrollbar for deck/run-info modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edition-foil::after,
+  .edition-holographic::after,
+  .edition-polychrome::after,
+  .animate-shake-sm,
+  .animate-shake-lg {
+    animation: none !important;
+  }
+}
